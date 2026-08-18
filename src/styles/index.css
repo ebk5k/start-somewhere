@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #FAFAF7;
+}
+
+/* Scroll snap container */
+.snap-container {
+  height: 100svh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.snap-section {
+  height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dual video crossfade container */
+.video-crossfade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.video-crossfade video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 900ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-crossfade video {
+    display: none;
+  }
+  .snap-section {
+    background: #0a0a0a;
+  }
+}
